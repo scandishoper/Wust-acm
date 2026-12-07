@@ -1,0 +1,673 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#751727"><title>第一讲题单 · 算法入门课</title><meta name="description" content="算法入门课第一讲的 20 道配套练习，包含课堂例题、起步练习和拓展题。"><link rel="icon" href="media/favicon.png"><link rel="stylesheet" href="site.css"><script src="site.js" defer></script></head><body id="top" class="practice"><a class="skip" href="#problems">跳到题目</a><header class="mast"><div class="frame mast-inner"><a class="brand" href="./"><b lang="en">WUST ACM</b><span>算法俱乐部</span></a><nav aria-label="导航"><a href="./">课程首页</a><a href="materials/lesson-01.html">第一讲课件</a><a class="nav-oj" href="https://oj.wust-acm.top/">进入 OJ ↗</a></nav></div></header><main><div class="practice-intro"><div class="frame"><a class="back" href="./">← 算法入门课</a><h1>第一讲题单</h1><p>20 道题，按自己的节奏选做。点开题目查看要求和样例；提交代码请到俱乐部 OJ 的本讲题单。</p></div></div><section class="frame problems" id="problems" aria-labelledby="list-title"><h2 id="list-title">练习目录</h2><div class="filters" hidden aria-label="题目分类" role="group"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="lesson" aria-pressed="false">课堂例题</button><button type="button" data-filter="practice" aria-pressed="false">课后起步</button><button type="button" data-filter="extend" aria-pressed="false">拓展练习</button></div><p class="result-count" aria-live="polite">共 20 题</p><details class="problem" id="p01" data-group="lesson"><summary><span class="seq">题 01</span><strong>复杂度诊断室：操作计数</strong><span class="group">课堂例题</span><span class="toggle" aria-hidden="true"></span></summary><div class="statement"><p>时间限制：2000 ms；内存限制：256 MB；标准输入输出；ACM 判题；无需 Special Judge。</p>
+<h3>题目描述</h3>
+<p>为了比较不同程序的运行成本，请计算下列六种过程指定操作的次数。给定过程编号和正整数 n，输出精确次数，而非大 O 表达式。所有下标和计数均为数学整数，不考虑编译器优化。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>过程</th>
+<th>要统计的次数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>i 从 0 到 n−1，每轮计数一次</td>
+<td>计数次数</td>
+</tr>
+<tr>
+<td>B</td>
+<td>i 从 0 到 n−1；对每个 i，j 从 0 到 i−1，每轮内层计数一次</td>
+<td>内层计数次数</td>
+</tr>
+<tr>
+<td>C</td>
+<td>j 初值为 1；当 j≤n 时计数一次，再令 j 乘 2</td>
+<td>计数次数</td>
+</tr>
+<tr>
+<td>D</td>
+<td>重复 n 次过程 C</td>
+<td>总计数次数</td>
+</tr>
+<tr>
+<td>E</td>
+<td>向一个空 vector 依次调用 n 次 push_back</td>
+<td>push_back 的调用次数，不统计扩容搬移</td>
+</tr>
+<tr>
+<td>F</td>
+<td>一个已有 n 个元素的 vector，反复删除第一个元素直到为空</td>
+<td>其余元素向前移动的总次数；长度为 k 时删除首元素会移动 k−1 个元素</td>
+</tr>
+</tbody></table></div>
+<p>例如，F 在 n=4 时依次移动 3、2、1、0 个元素，共 6 次。F 不计初始化成本。</p>
+<h3>输入描述</h3>
+<p>第一行一个整数 T（1≤T≤1000）。接下来 T 行，每行一个大写字母编号 A～F 和一个整数 n（1≤n≤10^9），以空格分隔。</p>
+<h3>输出描述</h3>
+<p>每组询问输出一行整数，表示该过程指定操作的精确次数。答案保证在有符号 64 位整数范围内。</p>
+<h3>样例 1</h3>
+<p>输入：</p>
+<pre><code class="language-text">6
+A 5
+B 5
+C 8
+D 5
+E 3
+F 4
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">5
+10
+4
+15
+3
+6
+</code></pre>
+<h3>提示</h3>
+<p>原创教学题。原练习单第 1 题是课堂复杂度讨论，本版增加可评测的操作计数任务；原讨论仍保留在教师说明中。E 统计调用次数，与实际元素搬移次数是不同概念。建议使用 long long 保存答案。</p>
+<h3>来源</h3>
+<p>原创，配套第一课复杂度讨论</p>
+</div></details>
+<details class="problem" id="p02" data-group="lesson"><summary><span class="seq">题 02</span><strong>小鱼的数字游戏</strong><span class="group">课堂例题</span><span class="toggle" aria-hidden="true"></span></summary><div class="statement"><p>时间限制：2000 ms；内存限制：256 MB；标准输入输出；ACM 判题；无需 Special Judge。</p>
+<h3>题目描述</h3>
+<p>依次读入若干个正整数，遇到 <code>0</code> 时结束。请按照与输入相反的顺序输出这些正整数。终止标记 <code>0</code> 不属于序列。</p>
+<h3>输入描述</h3>
+<p>输入包含 1 到 100 个正整数，随后是一个终止标记 <code>0</code>。每个正整数在 1 到 100 之间。整数之间由空白字符分隔，可能跨行。</p>
+<h3>输出描述</h3>
+<p>输出一行，按输入的逆序输出所有正整数，相邻整数之间用一个空格分隔。</p>
+<h3>样例 1</h3>
+<p>输入：</p>
+<pre><code class="language-text">3 8 1 6 0
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">6 1 8 3
+</code></pre>
+<h3>样例 2</h3>
+<p>输入：</p>
+<pre><code class="language-text">100 0
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">100
+</code></pre>
+<h3>提示</h3>
+<p>样例中的原序列为 3、8、1、6，逆序后为 6、1、8、3。课堂练习建议使用 <code>vector&lt;int&gt;</code> 保存序列。此教学版明确至少有一个正整数。</p>
+<h3>来源</h3>
+<p><a href="https://www.luogu.com.cn/problem/P1427">https://www.luogu.com.cn/problem/P1427</a></p>
+</div></details>
+<details class="problem" id="p03" data-group="lesson"><summary><span class="seq">题 03</span><strong>询问学号</strong><span class="group">课堂例题</span><span class="toggle" aria-hidden="true"></span></summary><div class="statement"><p>时间限制：2000 ms；内存限制：256 MB；标准输入输出；ACM 判题；无需 Special Judge。</p>
+<h3>题目描述</h3>
+<p>有 n 名同学按顺序进入教室，第 i 名同学的学号为 a[i]。老师提出 q 次询问，每次给出一个位置 p，请输出第 p 名进入教室的同学的学号。位置从 1 开始编号。</p>
+<h3>输入描述</h3>
+<p>第一行输入 n 和 q。第二行输入 n 个学号。第三行输入 q 个查询位置。</p>
+<p>数据范围：1≤n≤2000000，1≤q≤100000，1≤a[i]≤1000000000，1≤p≤n。学号允许重复。</p>
+<h3>输出描述</h3>
+<p>输出 q 行，每行一个整数，表示对应询问的答案。</p>
+<h3>样例 1</h3>
+<p>输入：</p>
+<pre><code class="language-text">5 4
+1001 2050 1001 9999 42
+1 5 3 2
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">1001
+42
+1001
+2050
+</code></pre>
+<h3>提示</h3>
+<p>样例中第 1、5、3、2 名同学的学号依次为 1001、42、1001、2050。注意询问的是进入教室的位置。建议采用快速的 C++ 流输入输出设置。</p>
+<h3>来源</h3>
+<p><a href="https://www.luogu.com.cn/problem/P3156">https://www.luogu.com.cn/problem/P3156</a></p>
+</div></details>
+<details class="problem" id="p04" data-group="practice"><summary><span class="seq">题 04</span><strong>数组串联</strong><span class="group">课后起步</span><span class="toggle" aria-hidden="true"></span></summary><div class="statement"><p>时间限制：2000 ms；内存限制：256 MB；标准输入输出；ACM 判题；无需 Special Judge。</p>
+<h3>题目描述</h3>
+<p>给定一个长度为 n 的整数序列 a，将它完整复制一遍，接在原序列后面，得到长度为 2n 的新序列。请输出这个新序列。</p>
+<h3>输入描述</h3>
+<p>第一行输入整数 n。第二行输入 n 个整数 a[0]、a[1]、…、a[n−1]。</p>
+<p>数据范围：1≤n≤1000，1≤a[i]≤1000。</p>
+<h3>输出描述</h3>
+<p>输出一行，共 2n 个整数，表示串联后的序列，相邻整数之间用一个空格分隔。</p>
+<h3>样例 1</h3>
+<p>输入：</p>
+<pre><code class="language-text">3
+4 1 7
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">4 1 7 4 1 7
+</code></pre>
+<h3>提示</h3>
+<p>本题由力扣函数接口题改为标准输入输出题，需提交完整程序。样例中把 4、1、7 复制一遍并接在末尾。</p>
+<h3>来源</h3>
+<p><a href="https://leetcode.cn/problems/concatenation-of-array/">https://leetcode.cn/problems/concatenation-of-array/</a></p>
+</div></details>
+<details class="problem" id="p05" data-group="extend"><summary><span class="seq">题 05</span><strong>冰雹猜想</strong><span class="group">拓展练习</span><span class="toggle" aria-hidden="true"></span></summary><div class="statement"><p>时间限制：2000 ms；内存限制：256 MB；标准输入输出；ACM 判题；无需 Special Judge。</p>
+<h3>题目描述</h3>
+<p>从正整数 n 开始生成一个序列，首先记录 n。只要当前数还不是 1，就执行一次变换并记录新数：偶数除以 2；奇数变为原数的 3 倍再加 1。第一次得到 1 后停止。请把整个序列倒序输出。若初始 n=1，序列只有一个 1。</p>
+<h3>输入描述</h3>
+<p>输入一个整数 n，满足 1≤n≤100。此范围内所有输入均会在有限步内到达 1。</p>
+<h3>输出描述</h3>
+<p>输出一行，将记录下来的所有数按逆序输出，相邻整数之间用一个空格分隔。</p>
+<h3>样例 1</h3>
+<p>输入：</p>
+<pre><code class="language-text">6
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">1 2 4 8 16 5 10 3 6
+</code></pre>
+<h3>样例 2</h3>
+<p>输入：</p>
+<pre><code class="language-text">1
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">1
+</code></pre>
+<h3>提示</h3>
+<p>当 n=6 时，生成顺序为 6、3、10、5、16、8、4、2、1。复杂度应使用实际生成的项数 k 描述，不要直接假定为 O(log n)。</p>
+<h3>来源</h3>
+<p><a href="https://www.luogu.com.cn/problem/P5727">https://www.luogu.com.cn/problem/P5727</a></p>
+</div></details>
+<details class="problem" id="p06" data-group="extend"><summary><span class="seq">题 06</span><strong>按既定顺序创建目标数组</strong><span class="group">拓展练习</span><span class="toggle" aria-hidden="true"></span></summary><div class="statement"><p>时间限制：2000 ms；内存限制：256 MB；标准输入输出；ACM 判题；无需 Special Judge。</p>
+<h3>题目描述</h3>
+<p>给定两个长度均为 n 的整数序列 nums 和 index。目标序列最初为空。从 i=0 到 n−1 依次执行：在目标序列的下标 index[i] 处插入 nums[i]，原位置及后面的元素向后移动一位。所有下标从 0 开始。完成全部操作后输出目标序列。</p>
+<h3>输入描述</h3>
+<p>第一行输入 n。第二行输入 n 个整数 nums[i]。第三行输入 n 个整数 index[i]。</p>
+<p>数据范围：1≤n≤100，0≤nums[i]≤100，0≤index[i]≤i。插入位置等于当前序列长度时，表示添加到末尾。</p>
+<h3>输出描述</h3>
+<p>输出一行，共 n 个整数，表示最终目标序列，相邻整数之间用一个空格分隔。</p>
+<h3>样例 1</h3>
+<p>输入：</p>
+<pre><code class="language-text">4
+7 2 9 4
+0 0 1 2
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">2 9 4 7
+</code></pre>
+<h3>提示</h3>
+<p>样例中的目标序列依次为 [7]、[2,7]、[2,9,7]、[2,9,4,7]。本题由力扣函数接口题改为标准输入输出题。</p>
+<h3>来源</h3>
+<p><a href="https://leetcode.cn/problems/create-target-array-in-the-given-order/">https://leetcode.cn/problems/create-target-array-in-the-given-order/</a></p>
+</div></details>
+<details class="problem" id="p07" data-group="extend"><summary><span class="seq">题 07</span><strong>动态顺序表</strong><span class="group">拓展练习</span><span class="toggle" aria-hidden="true"></span></summary><div class="statement"><p>时间限制：2000 ms；内存限制：256 MB；标准输入输出；ACM 判题；无需 Special Judge。</p>
+<h3>题目描述</h3>
+<p>维护一个初始为空的整数序列，按顺序执行指令。所有下标从 0 开始。</p>
+<ul>
+<li><code>push x</code>：在末尾添加 x。</li>
+<li><code>pop</code>：删除末尾元素；若序列为空，则忽略该指令。</li>
+<li><code>insert p x</code>：在下标 p 处插入 x，原位置及后面的元素后移；p 等于序列长度时表示追加到末尾。</li>
+<li><code>erase p</code>：删除下标 p 处的元素，后面的元素前移。</li>
+<li><code>get p</code>：输出下标 p 处的元素。</li>
+<li><code>size</code>：输出当前元素个数。</li>
+<li><code>clear</code>：清空序列。</li>
+</ul>
+<h3>输入描述</h3>
+<p>第一行输入整数 q，随后 q 行每行一条指令。</p>
+<p>数据范围：1≤q≤2000，−1000000000≤x≤1000000000。<code>insert</code> 保证 0≤p≤当前长度；<code>erase</code> 和 <code>get</code> 保证 0≤p&lt;当前长度。指令只使用题目列出的七种形式。</p>
+<h3>输出描述</h3>
+<p>每条 <code>get</code> 或 <code>size</code> 指令输出一行，其他指令不输出。如果没有查询指令，输出为空。</p>
+<h3>样例 1</h3>
+<p>输入：</p>
+<pre><code class="language-text">13
+push 10
+push 20
+insert 1 15
+get 1
+erase 0
+get 0
+pop
+size
+clear
+pop
+size
+push 7
+get 0
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">15
+15
+1
+0
+7
+</code></pre>
+<h3>提示</h3>
+<p>本题为原创课堂练习，建议使用 <code>vector&lt;int&gt;</code> 及其成员函数。样例中的 clear 会清空序列，此后对空序列执行 pop 不改变任何内容。评测只检查输入输出，不检查是否使用了某种容器。</p>
+<h3>来源</h3>
+<p>原创课堂练习</p>
+</div></details>
+<details class="problem" id="p08" data-group="extend"><summary><span class="seq">题 08</span><strong>旗鼓相当的对手</strong><span class="group">拓展练习</span><span class="toggle" aria-hidden="true"></span></summary><div class="statement"><p>时间限制：2000 ms；内存限制：256 MB；标准输入输出；ACM 判题；无需 Special Judge。</p>
+<h3>题目描述</h3>
+<p>有 n 名学生，每人有三门课程的成绩。若两名学生满足以下两个条件，就称他们旗鼓相当：</p>
+<ol>
+<li>三门课程中，每一门的成绩差的绝对值都不超过 5。</li>
+<li>三门课程总分之差的绝对值不超过 10。</li>
+</ol>
+<p>请统计旗鼓相当的学生对数。同一对学生只统计一次，不将一个学生与自己配对。</p>
+<h3>输入描述</h3>
+<p>第一行输入整数 n。接下来 n 行，每行三个整数，表示一名学生的三门成绩。</p>
+<p>数据范围：1≤n≤1000，每门成绩在 0 到 150 之间。</p>
+<h3>输出描述</h3>
+<p>输出一个整数，表示满足条件的无序学生对数。</p>
+<h3>样例 1</h3>
+<p>输入：</p>
+<pre><code class="language-text">3
+90 90 90
+95 85 90
+96 90 90
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">2
+</code></pre>
+<h3>提示</h3>
+<p>样例中学生 1 与 2、学生 2 与 3 满足条件。学生 1 与 3 的第一门成绩相差 6，不满足条件。不等式包含边界值 5 和 10。课堂可用三个一维 vector 分别保存三门成绩。</p>
+<h3>来源</h3>
+<p><a href="https://www.luogu.com.cn/problem/P5728">https://www.luogu.com.cn/problem/P5728</a></p>
+</div></details>
+<details class="problem" id="p09" data-group="practice"><summary><span class="seq">题 09</span><strong>自动修正</strong><span class="group">课后起步</span><span class="toggle" aria-hidden="true"></span></summary><div class="statement"><p>时间限制：2000 ms；内存限制：256 MB；标准输入输出；ACM 判题；无需 Special Judge。</p>
+<h3>题目描述</h3>
+<p>给定一个字符串，将其中所有小写英文字母 <code>a</code> 到 <code>z</code> 改成对应的大写字母。其他字符保持原样，字符顺序不变。</p>
+<h3>输入描述</h3>
+<p>输入一行字符串 s。</p>
+<p>1 ≤ |s| ≤ 100。s 只包含 ASCII 编码 33 到 126 的可见字符，不含空格或其他空白字符。</p>
+<h3>输出描述</h3>
+<p>输出转换后的字符串，并在末尾换行。</p>
+<h3>样例 1</h3>
+<p>输入：</p>
+<pre><code class="language-text">Hello_cpp2026!
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">HELLO_CPP2026!
+</code></pre>
+<h3>样例 2</h3>
+<p>输入：</p>
+<pre><code class="language-text">cpp_17
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">CPP_17
+</code></pre>
+<h3>提示</h3>
+<p>例如 <code>cpp_17</code> 处理后为 <code>CPP_17</code>。本题明确字符范围为 ASCII 可见字符。</p>
+<h3>来源</h3>
+<p><a href="https://www.luogu.com.cn/problem/P5733">https://www.luogu.com.cn/problem/P5733</a></p>
+</div></details>
+<details class="problem" id="p10" data-group="extend"><summary><span class="seq">题 10</span><strong>小书童——凯撒密码</strong><span class="group">拓展练习</span><span class="toggle" aria-hidden="true"></span></summary><div class="statement"><p>时间限制：2000 ms；内存限制：256 MB；标准输入输出；ACM 判题；无需 Special Judge。</p>
+<h3>题目描述</h3>
+<p>有一段只含小写英文字母的原文。把每个字母沿字母表向后移动 k 位，得到新的字符串。移动到 <code>z</code> 后继续从 <code>a</code> 开始。请输出处理结果。</p>
+<h3>输入描述</h3>
+<p>第一行一个整数 k。第二行一个只含小写英文字母的字符串 s。</p>
+<p>1 ≤ k ≤ 26，1 ≤ |s| ≤ 50。</p>
+<h3>输出描述</h3>
+<p>输出移动后的字符串，并在末尾换行。</p>
+<h3>样例 1</h3>
+<p>输入：</p>
+<pre><code class="language-text">3
+xyzabc
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">abcdef
+</code></pre>
+<h3>样例 2</h3>
+<p>输入：</p>
+<pre><code class="language-text">26
+hello
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">hello
+</code></pre>
+<h3>提示</h3>
+<p>向后移动 26 位后，每个字母回到原来的位置。</p>
+<h3>来源</h3>
+<p><a href="https://www.luogu.com.cn/problem/P1914">https://www.luogu.com.cn/problem/P1914</a></p>
+</div></details>
+<details class="problem" id="p11" data-group="lesson"><summary><span class="seq">题 11</span><strong>标题统计</strong><span class="group">课堂例题</span><span class="toggle" aria-hidden="true"></span></summary><div class="statement"><p>时间限制：2000 ms；内存限制：256 MB；标准输入输出；ACM 判题；无需 Special Judge。</p>
+<h3>题目描述</h3>
+<p>输入一行标题。标题中的英文字母和数字都计入长度，空格不计入。请计算标题中应计数的字符个数。</p>
+<h3>输入描述</h3>
+<p>输入恰好一行字符串 s。</p>
+<p>1 ≤ |s| ≤ 5。s 只含大小写英文字母、数字和普通空格（ASCII 32）。长度包含空格，但不包含行末换行符。标题可以有前导空格、末尾空格，也可以全部是空格。</p>
+<h3>输出描述</h3>
+<p>输出一个整数，表示除去空格后的字符个数。行末换行不计入答案。</p>
+<h3>样例 1</h3>
+<p>输入：</p>
+<pre><code class="language-text">A1 b2
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">4
+</code></pre>
+<h3>样例 2</h3>
+<p>输入：</p>
+<pre><code class="language-text"> a 
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">1
+</code></pre>
+<h3>提示</h3>
+<p>例如标题 <code>A1 b2</code> 的答案是 4。输入应当读取完整的一行；本题不包含制表符。</p>
+<h3>来源</h3>
+<p><a href="https://www.luogu.com.cn/problem/P5015">https://www.luogu.com.cn/problem/P5015</a></p>
+</div></details>
+<details class="problem" id="p12" data-group="extend"><summary><span class="seq">题 12</span><strong>IP 地址无效化</strong><span class="group">拓展练习</span><span class="toggle" aria-hidden="true"></span></summary><div class="statement"><p>时间限制：2000 ms；内存限制：256 MB；标准输入输出；ACM 判题；无需 Special Judge。</p>
+<h3>题目描述</h3>
+<p>给定一个 IPv4 地址，把其中的每个英文句点 <code>.</code> 替换成三个字符 <code>[.]</code>，其他字符保持不变。请输出替换结果。</p>
+<h3>输入描述</h3>
+<p>输入一行有效的 IPv4 地址。地址由四个十进制整数和三个英文句点组成，每个整数在 0 到 255 之间；除单独的 0 外，各段都没有前导零。</p>
+<h3>输出描述</h3>
+<p>输出替换后的字符串，并在末尾换行。</p>
+<h3>样例 1</h3>
+<p>输入：</p>
+<pre><code class="language-text">1.1.1.1
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">1[.]1[.]1[.]1
+</code></pre>
+<h3>样例 2</h3>
+<p>输入：</p>
+<pre><code class="language-text">255.100.50.0
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">255[.]100[.]50[.]0
+</code></pre>
+<h3>提示</h3>
+<p>本题由力扣函数接口题改为标准输入输出题。例如 <code>8.8.4.4</code> 应输出 <code>8[.]8[.]4[.]4</code>。</p>
+<h3>来源</h3>
+<p><a href="https://leetcode.cn/problems/defanging-an-ip-address/">https://leetcode.cn/problems/defanging-an-ip-address/</a></p>
+</div></details>
+<details class="problem" id="p13" data-group="extend"><summary><span class="seq">题 13</span><strong>截断句子</strong><span class="group">拓展练习</span><span class="toggle" aria-hidden="true"></span></summary><div class="statement"><p>时间限制：2000 ms；内存限制：256 MB；标准输入输出；ACM 判题；无需 Special Judge。</p>
+<h3>题目描述</h3>
+<p>一个句子由若干个英文单词组成，相邻单词之间恰好有一个普通空格。给定整数 k，请保留句子的前 k 个单词。保留下来的单词仍用一个空格分隔，输出首尾不应有空格。</p>
+<h3>输入描述</h3>
+<p>第一行一个整数 k。第二行一个句子 s。</p>
+<p>1 ≤ |s| ≤ 500。单词只含大小写英文字母。s 没有前导空格和末尾空格，相邻单词之间只有一个空格。k 不小于 1，且不超过句子的单词数。</p>
+<h3>输出描述</h3>
+<p>输出由前 k 个单词组成的句子。</p>
+<h3>样例 1</h3>
+<p>输入：</p>
+<pre><code class="language-text">3
+Learn Cpp With Us
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">Learn Cpp With
+</code></pre>
+<h3>样例 2</h3>
+<p>输入：</p>
+<pre><code class="language-text">2
+Hello World
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">Hello World
+</code></pre>
+<h3>提示</h3>
+<p>本题由力扣函数接口题改为标准输入输出题。当 k 等于单词总数时，输出完整句子。</p>
+<h3>来源</h3>
+<p><a href="https://leetcode.cn/problems/truncate-sentence/">https://leetcode.cn/problems/truncate-sentence/</a></p>
+</div></details>
+<details class="problem" id="p14" data-group="extend"><summary><span class="seq">题 14</span><strong>检查两个字符串数组是否相等</strong><span class="group">拓展练习</span><span class="toggle" aria-hidden="true"></span></summary><div class="statement"><p>时间限制：2000 ms；内存限制：256 MB；标准输入输出；ACM 判题；无需 Special Judge。</p>
+<h3>题目描述</h3>
+<p>有两组字符串。分别把每组中的字符串按输入顺序连接起来，不添加空格或分隔符。请判断得到的两个字符串是否完全相同。分组方式不同不影响连接结果。</p>
+<h3>输入描述</h3>
+<p>第一行一个整数 n，随后 n 行，每行一个字符串，表示第一组。</p>
+<p>接下来一行一个整数 m，随后 m 行，每行一个字符串，表示第二组。</p>
+<p>1 ≤ n,m ≤ 1000。每个字符串非空且只含小写英文字母；每一组的字符总数均不超过 1000。</p>
+<h3>输出描述</h3>
+<p>如果连接结果相同，输出小写的 <code>true</code>；否则输出小写的 <code>false</code>。</p>
+<h3>样例 1</h3>
+<p>输入：</p>
+<pre><code class="language-text">2
+ab
+c
+2
+a
+bc
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">true
+</code></pre>
+<h3>样例 2</h3>
+<p>输入：</p>
+<pre><code class="language-text">2
+a
+cb
+2
+ab
+c
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">false
+</code></pre>
+<h3>提示</h3>
+<p>例如第一组为 <code>ab</code>、<code>c</code>，第二组为 <code>a</code>、<code>bc</code>，两组连接后都是 <code>abc</code>。本题由力扣函数接口题改为标准输入输出题。</p>
+<h3>来源</h3>
+<p><a href="https://leetcode.cn/problems/check-if-two-string-arrays-are-equivalent/">https://leetcode.cn/problems/check-if-two-string-arrays-are-equivalent/</a></p>
+</div></details>
+<details class="problem" id="p15" data-group="extend"><summary><span class="seq">题 15</span><strong>作为子字符串出现在单词中的字符串数目</strong><span class="group">拓展练习</span><span class="toggle" aria-hidden="true"></span></summary><div class="statement"><p>时间限制：2000 ms；内存限制：256 MB；标准输入输出；ACM 判题；无需 Special Judge。</p>
+<h3>题目描述</h3>
+<p>给定一个字符串 word 和 k 个待检查的字符串。统计这 k 个字符串中，有多少个是 word 的子字符串。</p>
+<p>子字符串必须由 word 中连续的一段字符组成。每个待检查的字符串只计一次，无论它在 word 中出现多少次。如果输入中有多个相同的待检查字符串，应分别统计它们。</p>
+<h3>输入描述</h3>
+<p>第一行一个整数 k。第二行是字符串 word。随后 k 行，每行一个待检查的字符串。</p>
+<p>1 ≤ k ≤ 100。所有字符串长度都在 1 到 100 之间，且只含小写英文字母。</p>
+<h3>输出描述</h3>
+<p>输出满足条件的待检查字符串个数。</p>
+<h3>样例 1</h3>
+<p>输入：</p>
+<pre><code class="language-text">4
+abc
+a
+abc
+bc
+d
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">3
+</code></pre>
+<h3>样例 2</h3>
+<p>输入：</p>
+<pre><code class="language-text">3
+ab
+a
+a
+a
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">3
+</code></pre>
+<h3>提示</h3>
+<p>例如 word 为 <code>ab</code>，待检查字符串依次为 <code>a</code>、<code>a</code>、<code>a</code>，答案为 3。本题由力扣函数接口题改为标准输入输出题。</p>
+<h3>来源</h3>
+<p><a href="https://leetcode.cn/problems/number-of-strings-that-appear-as-substrings-in-word/">https://leetcode.cn/problems/number-of-strings-that-appear-as-substrings-in-word/</a></p>
+</div></details>
+<details class="problem" id="p16" data-group="extend"><summary><span class="seq">题 16</span><strong>宇宙总统</strong><span class="group">拓展练习</span><span class="toggle" aria-hidden="true"></span></summary><div class="statement"><p>时间限制：2000 ms；内存限制：256 MB；标准输入输出；ACM 判题；无需 Special Judge。</p>
+<h3>题目描述</h3>
+<p>有 n 位候选人，按编号 1 到 n 给出各自的票数。票数可能长达 100 位，请找出票数最多的候选人，输出其编号和票数。所有候选人的票数互不相同。</p>
+<h3>输入描述</h3>
+<p>第一行一个整数 n。接下来 n 行，每行一个非负十进制整数，依次表示各候选人的票数。</p>
+<p>数据范围：1 ≤ n ≤ 20；每个票数有 1～100 位；除数字 0 外没有前导零；票数互不相同。</p>
+<h3>输出描述</h3>
+<p>输出两行：第一行是获胜候选人的编号，第二行是其完整票数，不得使用科学计数法。</p>
+<h3>样例 1</h3>
+<p>输入：</p>
+<pre><code class="language-text">3
+9
+10
+100
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">3
+100
+</code></pre>
+<h3>样例 2</h3>
+<p>输入：</p>
+<pre><code class="language-text">3
+12345
+12349
+12340
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">2
+12349
+</code></pre>
+<h3>提示</h3>
+<p>按洛谷 P1781 的核心任务重写；本题明确允许票数为 0，并规定没有前导零。只需比较数字大小，不需要对长整数进行加减乘除。</p>
+<h3>来源</h3>
+<p><a href="https://www.luogu.com.cn/problem/P1781">https://www.luogu.com.cn/problem/P1781</a></p>
+</div></details>
+<details class="problem" id="p17" data-group="extend"><summary><span class="seq">题 17</span><strong>口算练习题</strong><span class="group">拓展练习</span><span class="toggle" aria-hidden="true"></span></summary><div class="statement"><p>时间限制：2000 ms；内存限制：256 MB；标准输入输出；ACM 判题；无需 Special Judge。</p>
+<h3>题目描述</h3>
+<p>请把若干次简单运算整理成完整算式，并统计算式的字符数。运算类型用 a、b、c 分别表示加法、减法和乘法。有些输入行省略运算类型，此时沿用最近一次指定的类型。</p>
+<h3>输入描述</h3>
+<p>第一行一个整数 q。接下来 q 行，每行是以下两种形式之一：</p>
+<ul>
+<li><code>op x y</code>：先更新运算类型，再计算 x 和 y；op 为 a、b 或 c。</li>
+<li><code>x y</code>：使用当前运算类型计算。</li>
+</ul>
+<p>第一条运算一定包含 op。1 ≤ q ≤ 50，0 ≤ x,y ≤ 10000。整数除 0 外无前导零。</p>
+<h3>输出描述</h3>
+<p>每条运算输出两行：第一行输出不含空格的完整算式，格式为“第一个数运算符第二个数=结果”；第二行输出该算式的字符数。运算符分别用 +、-、* 表示；负号也计入字符数。</p>
+<h3>样例 1</h3>
+<p>输入：</p>
+<pre><code class="language-text">3
+a 5 8
+10 20
+b 3 9
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">5+8=13
+6
+10+20=30
+8
+3-9=-6
+6
+</code></pre>
+<h3>样例 2</h3>
+<p>输入：</p>
+<pre><code class="language-text">3
+c 12 12
+0 7
+a 0 0
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">12*12=144
+9
+0*7=0
+5
+0+0=0
+5
+</code></pre>
+<h3>提示</h3>
+<p>按洛谷 P1957 的核心规则重写，本教学版本明确将操作数范围定为 0～10000，并规定首次运算显式给出类型。输出整数采用通常十进制形式。</p>
+<h3>来源</h3>
+<p><a href="https://www.luogu.com.cn/problem/P1957">https://www.luogu.com.cn/problem/P1957</a></p>
+</div></details>
+<details class="problem" id="p18" data-group="extend"><summary><span class="seq">题 18</span><strong>文字处理软件</strong><span class="group">拓展练习</span><span class="toggle" aria-hidden="true"></span></summary><div class="statement"><p>时间限制：2000 ms；内存限制：256 MB；标准输入输出；ACM 判题；无需 Special Judge。</p>
+<h3>题目描述</h3>
+<p>维护一份字符串文档，字符下标从 0 开始。依次执行下列操作：</p>
+<ul>
+<li><code>1 str</code>：将 str 追加到文档末尾。</li>
+<li><code>2 a b</code>：只保留从下标 a 开始的 b 个字符，丢弃其余字符。</li>
+<li><code>3 a str</code>：在下标 a 的字符之前插入 str；a 等于文档长度时在末尾插入。</li>
+<li><code>4 str</code>：查找 str 第一次完整出现的位置；没有出现则返回 -1。</li>
+</ul>
+<p>操作 1、2、3 完成后输出当前文档；操作 4 只输出查询结果，不修改文档。</p>
+<h3>输入描述</h3>
+<p>第一行一个整数 q，第二行是初始文档，随后 q 行是操作。</p>
+<p>1 ≤ q ≤ 100；初始文档长度为 1～100。初始文档和每个 str 只含小写英文字母，str 长度为 1～1000。任意时刻文档长度不超过 10000。</p>
+<p>操作 2 保证 0 ≤ a ≤ 当前长度，0 ≤ b ≤ 当前长度−a；操作 3 保证 0 ≤ a ≤ 当前长度。</p>
+<h3>输出描述</h3>
+<p>输出恰好 q 行，依次对应每个操作。若某次修改后的文档为空，该次输出一个空行。</p>
+<h3>样例 1</h3>
+<p>输入：</p>
+<pre><code class="language-text">5
+abc
+1 def
+2 1 3
+3 1 xy
+4 xy
+4 zz
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">abcdef
+bcd
+bxycd
+1
+-1
+</code></pre>
+<h3>样例 2</h3>
+<p>输入：</p>
+<pre><code class="language-text">5
+hello
+2 5 0
+4 h
+3 0 a
+1 bc
+4 abc
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">
+-1
+a
+abc
+0
+</code></pre>
+<h3>提示</h3>
+<p>按洛谷 P5734 的四种操作重写。本教学版本明确允许截取 0 个字符得到空文档，并补充字符串字符集、参数和总长度限制。截取参数 b 表示长度，不是结束下标。</p>
+<h3>来源</h3>
+<p><a href="https://www.luogu.com.cn/problem/P5734">https://www.luogu.com.cn/problem/P5734</a></p>
+</div></details>
+<details class="problem" id="p19" data-group="extend"><summary><span class="seq">题 19</span><strong>删除指定子串</strong><span class="group">拓展练习</span><span class="toggle" aria-hidden="true"></span></summary><div class="statement"><p>时间限制：2000 ms；内存限制：256 MB；标准输入输出；ACM 判题；无需 Special Judge。</p>
+<h3>题目描述</h3>
+<p>给定字符串 s 和非空字符串 part。只要 s 中仍包含 part，就找出最靠左的一次出现，删除这段字符，再对得到的新字符串重复上述过程。输出最后剩下的字符串。</p>
+<p>删除后，原来分隔在两侧的字符会连接起来，因此可能产生新的匹配。必须每次删除最靠左的一次出现。</p>
+<h3>输入描述</h3>
+<p>第一行是字符串 s，第二行是字符串 part。两者只含小写英文字母，长度都在 1～1000 之间。</p>
+<h3>输出描述</h3>
+<p>输出最终字符串，末尾换行；如果结果为空，输出一个空行。</p>
+<h3>样例 1</h3>
+<p>输入：</p>
+<pre><code class="language-text">xxabyyab
+ab
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">xxyy
+</code></pre>
+<h3>样例 2</h3>
+<p>输入：</p>
+<pre><code class="language-text">aabcbc
+abc
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">
+</code></pre>
+<h3>提示</h3>
+<p>改编自力扣 1910，改为标准输入输出，其删除规则不变。字符串 part 始终非空。</p>
+<h3>来源</h3>
+<p><a href="https://leetcode.cn/problems/remove-all-occurrences-of-a-substring/">https://leetcode.cn/problems/remove-all-occurrences-of-a-substring/</a></p>
+</div></details>
+<details class="problem" id="p20" data-group="extend"><summary><span class="seq">题 20</span><strong>统计单词数</strong><span class="group">拓展练习</span><span class="toggle" aria-hidden="true"></span></summary><div class="statement"><p>时间限制：2000 ms；内存限制：256 MB；标准输入输出；ACM 判题；无需 Special Judge。</p>
+<h3>题目描述</h3>
+<p>给定一个目标单词和一行文章，统计目标单词在文章中作为完整单词出现的次数，并给出第一次出现的位置。匹配时不区分英文字母大小写。</p>
+<p>文章中的单词是由一个或多个英文字母组成的连续片段，片段之间用空格分隔。长单词内部的一段不算完整单词。例如目标为 cat 时，Cat 算一次，cats 不算。位置从原文下标 0 开始计算，每个空格也占一个位置。</p>
+<h3>输入描述</h3>
+<p>输入共两行。第一行是目标单词，仅含英文字母，长度为 1～10。第二行是文章，仅含英文字母和普通空格，长度为 1～1000000。</p>
+<p>文章可以有前导空格、末尾空格、连续多个空格，也可以全部为空格；没有制表符。</p>
+<h3>输出描述</h3>
+<p>若存在匹配，输出两个整数，以一个空格分隔：出现次数和第一次出现的原文下标。若没有匹配，只输出 -1。最后换行。</p>
+<h3>样例 1</h3>
+<p>输入：</p>
+<pre><code class="language-text">Cat
+A cat and a CAT see cats
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">2 2
+</code></pre>
+<h3>样例 2</h3>
+<p>输入：</p>
+<pre><code class="language-text">a
+  A a  aa a 
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">3 2
+</code></pre>
+<h3>提示</h3>
+<p>按洛谷 P1308 的完整单词匹配规则重写，并显式说明连续空格和全空格文章的处理。输入中的空格位置有意义，不能先删掉或合并空格。</p>
+<h3>来源</h3>
+<p><a href="https://www.luogu.com.cn/problem/P1308">https://www.luogu.com.cn/problem/P1308</a></p>
+</div></details></section></main><footer><div class="frame foot"><a href="./">← 返回课程首页</a><a href="#top">回到页首 ↑</a></div></footer></body></html>
